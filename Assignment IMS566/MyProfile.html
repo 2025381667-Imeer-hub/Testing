@@ -1,0 +1,1237 @@
+<!-- Dashboard Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack Dashboard</title>
+    <!-- Bootsrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Bootsrap Icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg shadow-sm custom-navbar">
+  <div class="container-fluid px-4">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="#">
+      <span class="edu-text">Edu</span>Track Dashboard
+    </a>
+
+    <!-- RIGHT SIDE -->
+    <div class="d-flex align-items-center gap-2 ms-auto order-lg-2">
+
+      <!-- Notification -->
+      <div class="dropdown">
+
+        <button class="btn notification-btn position-relative"
+          data-bs-toggle="dropdown"
+          aria-expanded="false">
+
+          <i class="bi bi-bell-fill"></i>
+
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            3
+          </span>
+
+        </button>
+
+        <!-- Dropdown Menu -->
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          
+           <!--Notifications-->
+          <li>
+            <h6 class="dropdown-header">
+              Notifications
+            </h6>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="#">
+              Assignment due tomorrow
+            </a>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="#">
+              New course material uploaded
+            </a>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="#">
+              Attendance updated
+            </a>
+          </li>
+
+          <li><hr class="dropdown-divider"></li>
+
+          <li>
+            <a class="dropdown-item text-primary" href="#">
+              View all notifications
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- Dark Mode -->
+      <button class="dark-mode-toggle"
+        id="darkModeToggle">
+
+        <i class="bi bi-moon-stars-fill"
+          id="darkModeIcon"></i>
+
+      </button>
+
+      <!-- Profile -->
+      <div class="dropdown">
+
+        <button class="btn profile-btn"
+          data-bs-toggle="dropdown">
+
+          <img src="Picture1.jpg"
+            class="profile-pic">
+
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li>
+            <a class="dropdown-item" href="index.html">
+              Log-out
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="MyProfile.html">
+              Profile
+            </a>
+          </li>
+        </ul>
+
+      </div>
+
+      <!-- Burger -->
+      <button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+    </div>
+
+    <!-- MENU -->
+    <div class="collapse navbar-collapse order-lg-1 mt-3 mt-lg-0"
+      id="navbarMenu">
+
+      <ul class="navbar-nav ms-lg-4">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="dashboard.html">
+            <i class="bi bi-house-door-fill me-1"></i>
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+
+          <a class="nav-link dropdown-toggle active"
+            href="#"
+            id="coursesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+
+            <i class="bi bi-journal-bookmark-fill me-1"></i>
+            Courses
+
+          </a>
+
+          <ul class="dropdown-menu shadow border-0 rounded-4 p-3 mt-2 course-dropdown">
+
+            <!-- Recent -->
+            <li class="dropdown-header text-uppercase small fw-bold text-muted mb-2">
+              Recent Views
+            </li>
+
+            <li>
+              <a class="dropdown-item rounded-3 mb-2" href="ims566.html">
+                <div class="fw-semibold">IMS566</div>
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item rounded-3 mb-3" href="iml512.html">
+                <div class="fw-semibold">IML512</div>
+              </a>
+            </li>
+
+            <!-- Divider -->
+            <li><hr class="dropdown-divider"></li>
+
+            <!-- View All -->
+            <li>
+              <a class="dropdown-item d-flex align-items-center justify-content-between rounded-3"
+                href="courses.html">
+
+                <span>
+                  <i class="bi bi-grid me-2"></i>
+                  View All Courses
+                </span>
+
+                <i class="bi bi-arrow-right-short"></i>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="tasks.html">
+            <i class="bi bi-clipboard-check-fill me-1"></i>
+            Tasks
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="Schedule.html">
+            <i class="bi bi-calendar-week me-1"></i>
+            Schedule
+          </a>
+
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="Grades.html">
+            <i class="bi bi-bar-chart-line me-1"></i>
+            Grades
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>
+<main class="content px-3 py-4">
+  <div class="container-fluid">
+    <div class="col-12">
+        <div class="card border-0 shadow-lg rounded-4">
+            <div class="card-body p-4 p-lg-5">
+                <div class="row align-items-center">
+                    <!-- LEFT SIDE -->
+                    <div class="col-lg-8">
+                        <div class="d-flex flex-column flex-lg-row align-items-center align-items-lg-start text-center text-lg-start">
+                            <!-- Profile Image -->
+                            <div class="profile-image-wrapper me-lg-4 mb-4 mb-lg-0">
+                                <img src="Picture1.jpg"
+                                    class="profile-image"
+                                    alt="Profile">
+                                <button class="camera-btn">
+                                    <i class="bi bi-camera-fill"></i>
+                                </button>
+                            </div>
+
+                            <!-- Profile Info -->
+                            <div>
+
+                                <h1 class="fw-bold mb-2">
+                                    Imeer Hafiz Bin Isyraf
+                                </h1>
+
+                                <!-- Tags -->
+                                <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mb-3">
+
+                                    <span class="badge rounded-pill bg-light text-primary px-3 py-2">
+                                        <i class="bi bi-person-badge me-1"></i>
+                                        Student
+                                    </span>
+
+                                    <span class="badge rounded-pill bg-light text-primary border px-3 py-2">
+                                        ID: 2025381667
+                                    </span>
+
+                                </div>
+
+                                <!-- Contact -->
+                                <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-4 mb-4">
+
+                                    <div>
+                                        <i class="bi bi-envelope-fill me-2"></i>
+                                        2025381667@student.uitm.edu.my
+                                    </div>
+
+                                    <div>
+                                        <i class="bi bi-telephone-fill me-2"></i>
+                                        +60 16-661-2334
+                                    </div>
+
+                                </div>
+
+                               <div class="row g-3 mt-3 profile-info-row text-center text-lg-start">
+                                    <!-- Program -->
+                                    <div class="col-6 col-lg-auto">
+                                        <small class="text-muted d-block mb-1">Program</small>
+                                        <span class="fw-semibold">CDIM262</span>
+                                    </div>
+
+                                    <div class="d-none d-lg-block col-auto px-0">
+                                        <div class="profile-divider"></div>
+                                    </div>
+
+                                    <!-- Faculty -->
+                                    <div class="col-6 col-lg-auto">
+                                        <small class="text-muted d-block mb-1">Faculty</small>
+                                        <span class="fw-semibold">Computing & Informatics</span>
+                                    </div>
+
+                                    <div class="d-none d-lg-block col-auto px-0">
+                                        <div class="profile-divider"></div>
+                                    </div>
+
+                                    <!-- Intake -->
+                                    <div class="col-6 col-lg-auto">
+                                        <small class="text-muted d-block mb-1">Intake</small>
+                                        <span class="fw-semibold">March 2025</span>
+                                    </div>
+
+                                    <div class="d-none d-lg-block col-auto px-0">
+                                        <div class="profile-divider"></div>
+                                    </div>
+
+                                    <!-- Semester -->
+                                    <div class="col-6 col-lg-auto">
+                                        <small class="text-muted d-block mb-1">Current Semester</small>
+                                        <span class="fw-semibold">Semester 4</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <!-- Stats -->
+                        <div class="d-flex gap-3 mt-4 flex-wrap">
+
+                            <div class="mini-stat-card">
+
+                                <i class="bi bi-book-fill"></i>
+
+                                <h5 class="fw-bold mb-0">
+                                    7
+                                </h5>
+
+                                <small>
+                                   Courses
+                                </small>
+
+                            </div>
+
+                            <div class="mini-stat-card">
+
+                                <i class="bi bi-journal-check"></i>
+
+                                <h5 class="fw-bold mb-0">
+                                    6
+                                </h5>
+
+                                <small>
+                                    Assignments
+                                </small>
+
+                            </div>
+
+                            <div class="mini-stat-card">
+
+                                <i class="bi bi-clock-history"></i>
+
+                                <h5 class="fw-bold mb-0">
+                                    92%
+                                </h5>
+
+                                <small>
+                                    Attendance
+                                </small>
+
+                            </div>
+
+                            <div class="mini-stat-card">
+
+                                <i class="bi bi-star-fill"></i>
+
+                                <h5 class="fw-bold mb-0">
+                                    32
+                                </h5>
+
+                                <small>
+                                    Credits
+                                </small>
+
+                            </div>
+
+                            <div class="mini-stat-card">
+
+                                <i class="bi bi-star-fill"></i>
+
+                                <h5 class="fw-bold mb-0">
+                                    3.85
+                                </h5>
+
+                                <small>
+                                    Current CGPA
+                                </small>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-lg-4 pt-4">
+
+                <div class="card border-0 shadow-lg rounded-4 h-100">
+
+                    <div class="card-body p-4 p-lg-5">
+
+                        <!-- HEADER -->
+                        <div class="d-flex align-items-center gap-3 pb-3 border-bottom">
+
+                            <div class="attendance-icon text-blue">
+                                <i class="bi bi-person-fill fs-5"></i>
+                            </div>
+
+                            <h5 class="fw-bold mb-0">
+                                Personal Information
+                            </h5>
+
+                        </div>
+
+                        <!-- CONTENT -->
+                        <div class="mt-4">
+
+                            <!-- Full Name -->
+                            <div class="d-flex align-items-start mb-3">
+
+                                <div class="attendance-icon text-blue me-3 mt-1">
+                                    <i class="bi bi-person-fill fs-5"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="fw-bold">
+                                        Full Name
+                                    </div>
+
+                                    <div class="text-break">
+                                        Imeer Hafiz Bin Isyraf
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Student ID -->
+                            <div class="d-flex align-items-start mb-3">
+
+                                <div class="attendance-icon text-blue me-3 mt-1">
+                                    <i class="bi bi-person-badge fs-5"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="fw-bold">
+                                        Student ID
+                                    </div>
+
+                                    <div>
+                                        2025381667
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Email -->
+                            <div class="d-flex align-items-start mb-3">
+
+                                <div class="attendance-icon text-blue me-3 mt-1">
+                                    <i class="bi bi-envelope fs-5"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="fw-bold">
+                                        Email
+                                    </div>
+
+                                    <div class="text-break">
+                                        2025381667@student.uitm.edu.my
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="d-flex align-items-start mb-3">
+
+                                <div class="attendance-icon text-blue me-3 mt-1">
+                                    <i class="bi bi-telephone-fill fs-5"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="fw-bold">
+                                        Phone
+                                    </div>
+
+                                    <div>
+                                        +60 16-661-2334
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Campus -->
+                            <div class="d-flex align-items-start mb-3">
+
+                                <div class="attendance-icon text-blue me-3 mt-1">
+                                    <i class="bi bi-geo-alt-fill fs-5"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="fw-bold">
+                                        Campus
+                                    </div>
+
+                                    <div class="text-break">
+                                        UiTM Kampus Puncak Perdana
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div class="d-flex align-items-start mb-3">
+
+                                <div class="attendance-icon text-blue me-3 mt-1">
+                                    <i class="bi bi-calendar fs-5"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="fw-bold">
+                                        Date of Birth
+                                    </div>
+
+                                    <div>
+                                        15/12/2004
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Status -->
+                            <div class="d-flex align-items-start mb-4 pb-3 border-bottom">
+
+                                <div class="attendance-icon text-blue me-3 mt-1">
+                                    <i class="bi bi-check-circle-fill fs-5"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="fw-bold">
+                                        Status
+                                    </div>
+
+                                    <div class="text-success fw-semibold">
+                                        Active
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- BUTTON -->
+                            <a href="#" class="btn btn-primary w-100 py-2">
+                                Edit Personal Information
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="col-lg-4 pt-4">
+                <div class="card border-0 shadow-lg rounded-4">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pb-3 border-bottom">
+                            <div class="d-flex align-items-center">
+
+                                <div class="attendance-icon text-blue me-3">
+                                    <i class="bi bi-clock-history fs-5"></i>
+                                </div>
+
+                                <div class="d-flex align-items-center">
+                                    <h5 class="fw-bold mb-0">
+                                        Recent Activity
+                                    </h5>
+                                </div>
+                                
+                            </div>
+                        </div>
+                       <!-- Recent Activity Item -->
+                        <div class="d-flex align-items-stretch mb-3 mt-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-blue me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-calendar-check-fill text-primary fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Attendance: Present
+                                    </p>
+
+                                    <span class="badge bg-success-subtle text-success">
+                                        Today
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    You attended Advanced Web Design Development class.
+                                </p>
+
+                            </div>
+                        </div>
+
+                        <!-- Assignment Submission -->
+                        <div class="d-flex align-items-stretch mb-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-green me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-upload text-success fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        IMS566: Assignment Submitted
+                                    </p>
+
+                                    <span class="badge bg-primary-subtle text-primary">
+                                        Yesterday
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Assignment has been successfully submitted
+                                </p>
+
+                            </div>
+                        </div>
+
+                        <!-- Assignment Submission -->
+                        <div class="d-flex align-items-stretch mb-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-green me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-upload text-success fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        IMS560: Assignment Submitted
+                                    </p>
+
+                                    <span class="badge bg-primary-subtle text-primary">
+                                        Yesterday
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Assignments has been successfully submitted
+                                </p>
+
+                            </div>
+                        </div>
+
+                        <!-- Download Materials -->
+                        <div class="d-flex align-items-stretch mb-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-yellow me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-download text-warning fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Downloaded Materials
+                                    </p>
+
+                                    <span class="badge bg-light-warning text-warning">
+                                        2 Day Ago
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Downloaded IMS566: Chapter 4
+                                </p>
+
+                            </div>
+                        </div>
+                        <!-- Download Materials -->
+                        <div class="d-flex align-items-stretch mb-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-yellow me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-download text-warning fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Downloaded Materials
+                                    </p>
+
+                                    <span class="badge bg-light-warning text-warning">
+                                        2 Day Ago
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Downloaded IMS566: Chapter 3
+                                </p>
+
+                            </div>
+                        </div>
+                        <!-- Download Materials -->
+                        <div class="d-flex align-items-stretch mb-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-yellow me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-download text-warning fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Downloaded Materials
+                                    </p>
+
+                                    <span class="badge bg-light-warning text-warning">
+                                        2 Day Ago
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Downloaded IMS566: Chapter 5
+                                </p>
+
+                            </div>
+                        </div>
+                        <!-- Download Materials -->
+                        <div class="d-flex align-items-stretch mb-3 border-bottom pb-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-red me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-calendar-x-fill text-red fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Attendance: Absent
+                                    </p>
+
+                                    <span class="badge bg-danger-subtle text-danger">
+                                        13 May
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    You were absent for French (II) class
+                                </p>
+
+                            </div>
+                        </div>
+                        <div class="pt-3">
+                            <a href="#" class="btn btn-primary w-100">
+                                View All Recent Activity
+                            </a>
+                        </div>
+                    </div>
+                
+                </div>
+            </div>
+            <div class="col-lg-4 pt-4">
+                <div class="card border-0 shadow-lg rounded-4">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pb-3 border-bottom">
+                            <div class="d-flex align-items-center">
+
+                                <div class="attendance-icon text-blue me-3">
+                                    <i class="bi bi-trophy-fill fs-5"></i>
+                                </div>
+
+                                <div class="d-flex align-items-center">
+                                    <h5 class="fw-bold mb-0">
+                                        Achievements
+                                    </h5>
+                                </div>
+                                
+                            </div>
+                        </div>
+                       <!-- Recent Activity Item -->
+
+                        <div class="d-flex align-items-stretch mb-3 mt-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-green me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-people-fill text-success fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Perfect Attendance
+                                    </p>
+
+                                    <span class="badge bg-light-blue text-success">
+                                        5 May 
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Achieved Perfect Attendance for 4 Weeks
+                                </p>
+
+                            </div>
+                        </div> 
+                        
+                        <div class="d-flex align-items-stretch mb-3 mt-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-yellow me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-file-earmark text-warning fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Certificate: Adobe Expertise
+                                    </p>
+
+                                    <span class="badge bg-light-blue text-success">
+                                        28 April 
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Awarded for completing the Adobe certification program.
+                                </p>
+
+                            </div>
+                        </div> 
+
+                        <div class="d-flex align-items-stretch mb-3 mt-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-purple me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-code-slash text-purple fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Web Development Competition
+                                    </p>
+
+                                    <span class="badge bg-light-blue text-success">
+                                        20 April
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Secured 2nd Place in the Web Design Competition.
+                                </p>
+
+                            </div>
+                        </div> 
+
+                        <div class="d-flex align-items-stretch mb-3 mt-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-yellow me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-file-earmark text-warning fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Certificate: Mendeley Expertise
+                                    </p>
+
+                                    <span class="badge bg-light-blue text-success">
+                                        13 April 
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Awarded for completing the Mendeley Workshop.
+                                </p>
+
+                            </div>
+                        </div> 
+
+                        <div class="d-flex align-items-stretch mb-3 mt-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-blue me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-award-fill text-primary fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Award: Dean's List
+                                    </p>
+
+                                    <span class="badge bg-light-blue text-success">
+                                        17 March
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Achieved Dean's List for Semester 3
+                                </p>
+
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-stretch mb-3 mt-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-green me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-people-fill text-success fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Perfect Attendance
+                                    </p>
+
+                                    <span class="badge bg-light-blue text-success">
+                                        18 August 2025 
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Achieved Perfect Attendance for 4 Weeks
+                                </p>
+
+                            </div>
+                        </div> 
+
+                        <div class="d-flex align-items-stretch mb-3 mt-3 border-bottom pb-3">
+
+                            <!-- ICON -->
+                            <div class="class-icon bg-light-blue me-3 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-award-fill text-primary fs-3"></i>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="d-flex flex-column">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <p class="fw-bold mb-0">
+                                        Award: Dean's List
+                                    </p>
+
+                                    <span class="badge bg-light-blue text-success">
+                                        9 April 2025
+                                    </span>
+
+                                </div>
+
+                                <p class="text-muted mb-0">
+                                    Achieved Dean's List for Semester 2
+                                </p>
+
+                            </div>
+                        </div>
+
+                        <div class="pt-3">
+                            <a href="#" class="btn btn-primary w-100">
+                                View All Achievement
+                            </a>
+                        </div>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-lg-6 pt-4">
+
+                <div class="card border-0 shadow-lg rounded-4">
+
+                    <div class="card-body p-4 p-lg-5">
+
+                        <!-- HEADER -->
+                        <div class="d-flex align-items-center gap-3 pb-3 border-bottom">
+
+                            <div class="attendance-icon text-blue">
+                                <i class="bi bi-graph-up-arrow fs-5"></i>
+                            </div>
+
+                            <h5 class="fw-bold mb-0">
+                                Performance Overview
+                            </h5>
+
+                        </div>
+
+                        <!-- GRAPH -->
+                        <div class="mt-4">
+                            <canvas id="gpa-chart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 pt-4">
+                <div class="card border-0 shadow-lg rounded-4">
+                    <div class="card-body p-4 p-lg-5">
+                        <!-- HEADER -->
+                        <div class="d-flex align-items-center gap-3 pb-3 border-bottom">
+
+                            <div class="attendance-icon text-blue">
+                                <i class="bi bi-clipboard fs-5"></i>
+                            </div>
+
+                            <h5 class="fw-bold mb-0">
+                                Task Overview
+                            </h5>
+
+                        </div>
+
+                        <!-- GRAPH -->
+                        <div class="d-flex justify-content-center mt-4">
+
+                            <div style="width: 370px; height: 370px;">
+                                <canvas id="task-chart"></canvas>
+                            </div>
+
+                        </div>
+
+                        <div >
+                            <a href="tasks.html" class="btn btn-primary w-100">
+                                View All Tasks
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+  </div>   
+</main>
+    <!-- Bootsrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- Dark Mode Switch --> 
+      <script>
+        //reference element
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeIcon = document.getElementById('darkModeIcon');
+        const htmlElement = document.documentElement;
+
+        //check theme
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-bs-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        //toggle dark mode
+        darkModeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            htmlElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        //update icon
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                darkModeIcon.className = 'bi bi-brightness-high-fill';
+                darkModeIcon.style.color = '#ffc107';
+            } else {
+                darkModeIcon.className = 'bi bi-moon-stars-fill';
+                darkModeIcon.style.color = '#0d6efd';
+            }
+        }
+      </script>
+      <!-- Chart JS -->
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script>
+      const gpactx = document.getElementById('gpa-chart');
+
+      new Chart(gpactx, {
+        type: 'line',
+        data: {
+          labels: ['Semester 1', 'Semester 2', 'Semester 3'],
+          datasets: [{
+            label: 'GPA',
+            data: [0.00, 3.84, 3.85],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              reverse: false, 
+              min: 0,
+              max: 4,
+              ticks: {
+                stepSize: 1,
+                callback: function(value) {
+                  return value.toFixed(1);
+                }
+              }
+            }
+          }
+        }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+        const taskctx = document.getElementById('task-chart');
+
+        new Chart(taskctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Pending', 'Overdue'],
+                datasets: [{
+                    data: [3, 2, 1],
+                    backgroundColor: [
+                        '#22c55e', // green
+                        '#f59e0b', // orange
+                        '#ef4444'  // red
+                    ],
+                    borderWidth: 0,
+                    cutout: '70%'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            padding: 18,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+                    tooltip: {
+                        enabled: true
+                    }
+                }
+            },
+        });
+    </script>
+    
+<footer>
+    <p class="mb-0">&copy; 2026 EduTrack | Smart Student Management System</p>
+</footer>
+</body>
+</html>

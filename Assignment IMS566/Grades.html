@@ -1,0 +1,764 @@
+<!-- Dashboard Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack Dashboard</title>
+    <!-- Bootsrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Bootsrap Icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg shadow-sm custom-navbar">
+  <div class="container-fluid px-4">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="#">
+      <span class="edu-text">Edu</span>Track Dashboard
+    </a>
+
+    <!-- RIGHT SIDE -->
+    <div class="d-flex align-items-center gap-2 ms-auto order-lg-2">
+
+      <!-- Notification -->
+      <div class="dropdown">
+
+        <button class="btn notification-btn position-relative"
+          data-bs-toggle="dropdown"
+          aria-expanded="false">
+
+          <i class="bi bi-bell-fill"></i>
+
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            3
+          </span>
+
+        </button>
+
+        <!-- Dropdown Menu -->
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          
+           <!--Notifications-->
+          <li>
+            <h6 class="dropdown-header">
+              Notifications
+            </h6>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="#">
+              Assignment due tomorrow
+            </a>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="#">
+              New course material uploaded
+            </a>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="#">
+              Attendance updated
+            </a>
+          </li>
+
+          <li><hr class="dropdown-divider"></li>
+
+          <li>
+            <a class="dropdown-item text-primary" href="#">
+              View all notifications
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- Dark Mode -->
+      <button class="dark-mode-toggle"
+        id="darkModeToggle">
+
+        <i class="bi bi-moon-stars-fill"
+          id="darkModeIcon"></i>
+
+      </button>
+
+      <!-- Profile -->
+      <div class="dropdown">
+
+        <button class="btn profile-btn"
+          data-bs-toggle="dropdown">
+
+          <img src="Picture1.jpg"
+            class="profile-pic">
+
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li>
+            <a class="dropdown-item" href="index.html">
+              Log-out
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="MyProfile.html">
+              Profile
+            </a>
+          </li>
+        </ul>
+
+      </div>
+
+      <!-- Burger -->
+      <button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+    </div>
+
+    <!-- MENU -->
+    <div class="collapse navbar-collapse order-lg-1 mt-3 mt-lg-0"
+      id="navbarMenu">
+
+      <ul class="navbar-nav ms-lg-4">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="dashboard.html">
+            <i class="bi bi-house-door-fill me-1"></i>
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+
+          <a class="nav-link dropdown-toggle active"
+            href="#"
+            id="coursesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+
+            <i class="bi bi-journal-bookmark-fill me-1"></i>
+            Courses
+
+          </a>
+
+          <ul class="dropdown-menu shadow border-0 rounded-4 p-3 mt-2 course-dropdown">
+
+            <!-- Recent -->
+            <li class="dropdown-header text-uppercase small fw-bold text-muted mb-2">
+              Recent Views
+            </li>
+
+            <li>
+              <a class="dropdown-item rounded-3 mb-2" href="ims566.html">
+                <div class="fw-semibold">IMS566</div>
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item rounded-3 mb-3" href="iml512.html">
+                <div class="fw-semibold">IML512</div>
+              </a>
+            </li>
+
+            <!-- Divider -->
+            <li><hr class="dropdown-divider"></li>
+
+            <!-- View All -->
+            <li>
+              <a class="dropdown-item d-flex align-items-center justify-content-between rounded-3"
+                href="courses.html">
+
+                <span>
+                  <i class="bi bi-grid me-2"></i>
+                  View All Courses
+                </span>
+
+                <i class="bi bi-arrow-right-short"></i>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="tasks.html">
+            <i class="bi bi-clipboard-check-fill me-1"></i>
+            Tasks
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="Schedule.html">
+            <i class="bi bi-calendar-week me-1"></i>
+            Schedule
+          </a>
+
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="Grades.html">
+            <i class="bi bi-bar-chart-line me-1"></i>
+            Grades
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>
+<main class="content px-3 py-4">
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <!-- LEFT CARD -->
+            <div class="col-12 col-lg-2 mb-3">
+                <div class="card border-0 shadow-lg rounded-4 h-100">
+
+                    <div class="card-body p-4">
+
+                        <!-- Profile Section -->
+                        <div class="d-flex flex-column align-items-center text-center border-bottom pb-3">
+
+                            <!-- Profile Image -->
+                            <div class="profile-image-wrapper mb-3">
+                                <img src="Picture1.jpg" class="profile-image" alt="Profile">
+                            </div>
+
+                            <!-- Name -->
+                            <h5 class="mb-1">Imeer Hafiz Bin Isyraf</h5>
+
+                            <!-- Role -->
+                            <span class="text-muted mb-1">Student</span>
+
+                            <!-- ID -->
+                            <p class="mb-0">ID: 2025381667</p>
+                            
+                            <!-- Current Semester -->
+                            <p class="mb-0">Current Semester: 4</p>
+
+
+                        </div>
+
+                        <!-- Stats Section -->
+                        <div class="mt-3">
+                            <h6 class="fw-bold mb-3">Academic Summary</h6>
+
+                            <!-- Total Credits -->
+                            <div class="card border-1 rounded-4 mb-3 shadow-sm stat-card">
+                                <div class="card-body d-flex align-items-center p-3">
+
+                                    <i class="bi bi-award fs-4 text-primary me-3"></i>
+
+                                    <div class="stat-text">
+                                        <h6 class="mb-0 fw-bold">Total Credits</h6>
+                                        <p class="stat-value text-primary">32</p>
+                                        <small class="text-muted">Earned credit hours</small>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Courses -->
+                            <div class="card border-1 rounded-4 mb-3 shadow-sm stat-card">
+                                <div class="card-body d-flex align-items-center p-3">
+
+                                    <i class="bi bi-book-half fs-4 text-success me-3"></i>
+
+                                    <div class="stat-text">
+                                        <h6 class="mb-0 fw-bold">Total Courses</h6>
+                                        <p class="stat-value text-success">12</p>
+                                        <small class="text-muted">Total past enrolled subjects</small>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Current CGPA -->
+                            <div class="card border-1 rounded-4 mb-3 shadow-sm stat-card">
+                                <div class="card-body d-flex align-items-center p-3">
+
+                                    <i class="bi bi-graph-up-arrow fs-4 text-warning me-3"></i>
+
+                                    <div class="stat-text">
+                                        <h6 class="mb-0 fw-bold">Current CGPA</h6>
+                                        <p class="stat-value text-warning">3.85</p>
+                                        <small class="text-muted">Overall performance</small>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Last Semester GPA -->
+                            <div class="card border-1 rounded-4 mb-3 shadow-sm stat-card">
+                                <div class="card-body d-flex align-items-center p-3">
+
+                                    <i class="bi bi-bar-chart-line-fill fs-4 text-danger me-3"></i>
+
+                                    <div class="stat-text">
+                                        <h6 class="mb-0 fw-bold">Last Semester GPA</h6>
+                                        <p class="stat-value text-danger">3.85</p>
+                                        <small class="text-muted">Previous semester result</small>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT CARD -->
+            <div class="col-12 col-lg-10 mb-3">
+                <div class="card border-0 shadow-lg rounded-4">
+                    <div class="card-body p-4 p-lg-5">
+
+                        <!-- MAIN CONTENT ROW -->
+                        <div class="row mt-3">
+                            <h3 class="fw-bold mb-3">Results Dashboard</h3>
+                            <p class="text-muted mb-0">
+                                Track your past results and performance.
+                            </p>
+                            <!-- LEFT SIDE -->
+                            <div class="col-lg-12 mt-3">
+
+                                <!-- Tabs -->
+                                <ul class="nav nav-tabs mb-4" id="taskTabs" role="tablist">
+
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active"
+                                                data-bs-toggle="tab"
+                                                data-bs-target="#all"
+                                                type="button">
+                                            Semester 1
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link"
+                                                data-bs-toggle="tab"
+                                                data-bs-target="#completed"
+                                                type="button">
+                                            Semester 2
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link"
+                                                data-bs-toggle="tab"
+                                                data-bs-target="#pending"
+                                                type="button">
+                                            Semester 3
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link"
+                                                data-bs-toggle="tab"
+                                                data-bs-target="#overdue"
+                                                type="button">
+                                            Semester 4
+                                        </button>
+                                    </li>
+
+                                </ul>
+
+                                <!-- SEM 1 CONTENT -->
+                                <div class="tab-content">
+
+                                    <!-- ALL -->
+                                    <div class="tab-pane fade show active" id="all">
+                                        <h5>No Data</h5>
+                                    </div>
+
+                                    <!-- SEM 2 -->
+                                    <div class="tab-pane fade" id="completed">
+
+                                        <div class="table-responsive">
+                                            <table class="table table-hover align-middle">
+
+                                                <thead>
+                                                    <tr>
+                                                        <th>No.</th>
+                                                        <th>Course Code</th>
+                                                        <th>Name of Course</th>
+                                                        <th>Credit Hours</th>
+                                                        <th>Grade</th>
+                                                        <th>Result</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>ICM571</td>
+                                                        <td>SOCIAL MEDIA MANAGEMENT</td>
+                                                        <td>3</td>
+                                                        <td>A</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>2</td>
+                                                        <td>IMC414</td>
+                                                        <td>DIGITAL CITIZENSHIP AND SOCIAL MEDIA</td>
+                                                        <td>2</td>
+                                                        <td>A-</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>3</td>
+                                                        <td>IMC501</td>
+                                                        <td>INFORMATION ANALYTICS</td>
+                                                        <td>3</td>
+                                                        <td>A-</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>4</td>
+                                                        <td>IMS450</td>
+                                                        <td>PROBLEM SOLVING AND PROGRAM DESIGN 1</td>
+                                                        <td>3</td>
+                                                        <td>A-</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>5</td>
+                                                        <td>IMS457</td>
+                                                        <td>MULTIMEDIA FOR INFORMATION PROFESSIONALS</td>
+                                                        <td>3</td>
+                                                        <td>A</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>6</td>
+                                                        <td>IMS564</td>
+                                                        <td>USER EXPERIENCE DESIGN</td>
+                                                        <td>3</td>
+                                                        <td>A</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr class="fw-bold">
+                                                        <td colspan="3" class="text-end">Total Credits</td>
+                                                        <td>17</td>
+                                                        <td colspan="2"></td>
+                                                    </tr>
+
+                                                    <tr class="table-secondary fw-bold">
+                                                        <td colspan="6" class="text-center">GPA: 3.84</td>
+                                                    </tr>
+
+                                                    <tr class="table-secondary fw-bold">
+                                                        <td colspan="6" class="text-center">CGPA: 3.84</td>
+                                                    </tr>
+
+                                                    <tr class="table-success fw-bold">
+                                                        <td colspan="6" class="text-center">
+                                                            🎓 Dean’s List - Semester Achieved
+                                                        </td>
+                                                    </tr>
+
+                                                </tbody>
+
+                                            </table>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- PENDING -->
+                                    <div class="tab-pane fade" id="pending">
+
+                                                                                <div class="table-responsive">
+                                            <table class="table table-hover align-middle">
+
+                                                <thead>
+                                                    <tr>
+                                                        <th>No.</th>
+                                                        <th>Course Code</th>
+                                                        <th>Name of Course</th>
+                                                        <th>Credit Hours</th>
+                                                        <th>Grade</th>
+                                                        <th>Result</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>CTU552</td>
+                                                        <td>PHILOSOPHY AND CURRENT ISSUES</td>
+                                                        <td>2</td>
+                                                        <td>A-</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>2</td>
+                                                        <td>ICM572</td>
+                                                        <td>GAMIFICATION FOR CONTENT MANAGEMENT</td>
+                                                        <td>3</td>
+                                                        <td>A</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>3</td>
+                                                        <td>IMS511</td>
+                                                        <td>PROBLEM SOLVING AND PROGRAM DESIGN 2</td>
+                                                        <td>3</td>
+                                                        <td>A-</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>4</td>
+                                                        <td>IMS555</td>
+                                                        <td>DECISION THEORY</td>
+                                                        <td>3</td>
+                                                        <td>A</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>5</td>
+                                                        <td>LCC402</td>
+                                                        <td>ENGLISH FOR ORAL REPORTING</td>
+                                                        <td>2</td>
+                                                        <td>A</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>6</td>
+                                                        <td>TFC401</td>
+                                                        <td>INTRODUCTORY FRENCH (LEVEL I)</td>
+                                                        <td>2</td>
+                                                        <td>A</td>
+                                                        <td>PASS</td>
+                                                    </tr>
+
+                                                    <tr class="fw-bold">
+                                                        <td colspan="3" class="text-end">Total Credits</td>
+                                                        <td>15</td>
+                                                        <td colspan="2"></td>
+                                                    </tr>
+
+                                                    <tr class="table-secondary fw-bold">
+                                                        <td colspan="6" class="text-center">GPA: 3.85</td>
+                                                    </tr>
+
+                                                    <tr class="table-secondary fw-bold">
+                                                        <td colspan="6" class="text-center">CGPA: 3.85</td>
+                                                    </tr>
+
+                                                    <tr class="table-success fw-bold">
+                                                        <td colspan="6" class="text-center">
+                                                            🎓 Dean’s List - Semester Achieved
+                                                        </td>
+                                                    </tr>
+
+                                                </tbody>
+
+                                            </table>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- SEM 4 TAB -->
+                                    <div class="tab-pane fade" id="overdue">
+                                        <h5>No Data</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+
+                    <div class="card border-0 shadow-lg rounded-4 mt-3">
+
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold mb-3">
+                                Examination & Results Notice
+                            </h5>
+
+                            <ul class="mb-0">
+
+                                <li class="mb-2">
+                                    Results are provisional until officially confirmed by the university.
+                                </li>
+
+                                <li class="mb-2">
+                                    Please verify all subject grades and report any discrepancies to the academic office.
+                                </li>
+
+                                <li>
+                                    Academic appeal requests must be submitted within the stated appeal period after results release.
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+    <!-- Bootsrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- Dark Mode Switch --> 
+      <script>
+        //reference element
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeIcon = document.getElementById('darkModeIcon');
+        const htmlElement = document.documentElement;
+
+        //check theme
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-bs-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        //toggle dark mode
+        darkModeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            htmlElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        //update icon
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                darkModeIcon.className = 'bi bi-brightness-high-fill';
+                darkModeIcon.style.color = '#ffc107';
+            } else {
+                darkModeIcon.className = 'bi bi-moon-stars-fill';
+                darkModeIcon.style.color = '#0d6efd';
+            }
+        }
+      </script>
+      <!-- Chart JS -->
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script>
+      const gpactx = document.getElementById('gpa-chart');
+
+      new Chart(gpactx, {
+        type: 'line',
+        data: {
+          labels: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'],
+          datasets: [{
+            label: 'GPA',
+            data: [3.91, 3.91, 3.89, 3.82],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              reverse: false, // starts from bottom to top
+              min: 0,
+              max: 4,
+              ticks: {
+                stepSize: 1,
+                callback: function(value) {
+                  return value.toFixed(1);
+                }
+              }
+            }
+          }
+        }
+      });
+      const assignmentCtx = document.getElementById('assignment-chart');
+
+      const assignmentChart = new Chart(assignmentCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Completed', 'Pending', 'Late'],
+          datasets: [{
+            data: [70, 20, 10],
+            backgroundColor: [
+              '#28a745',  // green
+              '#ffc107',  // yellow
+              '#dc3545'   // red
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          radius: '60%',
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'right'
+            }
+          }
+        }
+      });
+    </script>
+    <script>
+    function changeChart(chartId, btn) {
+          // remove active state
+          document.querySelectorAll('.btn-chart').forEach(b => {
+              b.classList.remove('active');
+          });
+
+          btn.classList.add('active');
+
+          // hide all charts
+          document.querySelectorAll('canvas').forEach(canvas => {
+              canvas.classList.add('d-none');
+          });
+
+          // show selected chart
+          document.getElementById(chartId).classList.remove('d-none');
+    }
+    </script>
+    
+    
+<footer>
+    <p class="mb-0">&copy; 2026 EduTrack | Smart Student Management System</p>
+</footer>
+</body>
+</html>

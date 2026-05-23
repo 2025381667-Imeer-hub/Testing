@@ -1,0 +1,720 @@
+<!-- Dashboard Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack Dashboard</title>
+    <!-- Bootsrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Bootsrap Icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg shadow-sm custom-navbar">
+  <div class="container-fluid px-4">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="#">
+      <span class="edu-text">Edu</span>Track Dashboard
+    </a>
+
+    <!-- RIGHT SIDE -->
+    <div class="d-flex align-items-center gap-2 ms-auto order-lg-2">
+
+      <!-- Notification -->
+      <div class="dropdown">
+
+        <button class="btn notification-btn position-relative"
+          data-bs-toggle="dropdown"
+          aria-expanded="false">
+
+          <i class="bi bi-bell-fill"></i>
+
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            3
+          </span>
+
+        </button>
+
+        <!-- Dropdown Menu -->
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          
+           <!--Notifications-->
+          <li>
+            <h6 class="dropdown-header">
+              Notifications
+            </h6>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="#">
+              Assignment due tomorrow
+            </a>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="#">
+              New course material uploaded
+            </a>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="#">
+              Attendance updated
+            </a>
+          </li>
+
+          <li><hr class="dropdown-divider"></li>
+
+          <li>
+            <a class="dropdown-item text-primary" href="#">
+              View all notifications
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- Dark Mode -->
+      <button class="dark-mode-toggle"
+        id="darkModeToggle">
+
+        <i class="bi bi-moon-stars-fill"
+          id="darkModeIcon"></i>
+
+      </button>
+
+      <!-- Profile -->
+      <div class="dropdown">
+
+        <button class="btn profile-btn"
+          data-bs-toggle="dropdown">
+
+          <img src="Picture1.jpg"
+            class="profile-pic">
+
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li>
+            <a class="dropdown-item" href="index.html">
+              Log-out
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="MyProfile.html">
+              Profile
+            </a>
+          </li>
+        </ul>
+
+      </div>
+
+      <!-- Burger -->
+      <button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+    </div>
+
+    <!-- MENU -->
+    <div class="collapse navbar-collapse order-lg-1 mt-3 mt-lg-0"
+      id="navbarMenu">
+
+      <ul class="navbar-nav ms-lg-4">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="dashboard.html">
+            <i class="bi bi-house-door-fill me-1"></i>
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+
+          <a class="nav-link dropdown-toggle active"
+            href="#"
+            id="coursesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+
+            <i class="bi bi-journal-bookmark-fill me-1"></i>
+            Courses
+
+          </a>
+
+          <ul class="dropdown-menu shadow border-0 rounded-4 p-3 mt-2 course-dropdown">
+
+            <!-- Recent -->
+            <li class="dropdown-header text-uppercase small fw-bold text-muted mb-2">
+              Recent Views
+            </li>
+
+            <li>
+              <a class="dropdown-item rounded-3 mb-2" href="ims566.html">
+                <div class="fw-semibold">IMS566</div>
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item rounded-3 mb-3" href="iml512.html">
+                <div class="fw-semibold">IML512</div>
+              </a>
+            </li>
+
+            <!-- Divider -->
+            <li><hr class="dropdown-divider"></li>
+
+            <!-- View All -->
+            <li>
+              <a class="dropdown-item d-flex align-items-center justify-content-between rounded-3"
+                href="courses.html">
+
+                <span>
+                  <i class="bi bi-grid me-2"></i>
+                  View All Courses
+                </span>
+
+                <i class="bi bi-arrow-right-short"></i>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="tasks.html">
+            <i class="bi bi-clipboard-check-fill me-1"></i>
+            Tasks
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="Schedule.html">
+            <i class="bi bi-calendar-week me-1"></i>
+            Schedule
+          </a>
+
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="Grades.html">
+            <i class="bi bi-bar-chart-line me-1"></i>
+            Grades
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>
+<main class="content px-3 py-4">
+
+    <div class="container-fluid">
+
+        <div class="row g-4">
+
+            <!-- LEFT SIDE (8 columns) -->
+            <div class="col-12 col-lg-8">
+
+                <!-- SCHEDULE CARD -->
+                <div class="card border-0 shadow-lg rounded-4 h-100">
+
+                    <div class="card-body p-4">
+
+                        <!-- HEADER -->
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="bi bi-calendar-week fs-5 text-success"></i>
+                            <h6 class="fw-bold mb-0">Class Schedule</h6>
+                        </div>
+
+                        <!-- TABLE -->
+                        <div class="table-responsive">
+
+                            <table class="table table-bordered table-hover text-center align-middle schedule-table">
+
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 120px;">Time</th>
+                                        <th>Monday</th>
+                                        <th>Tuesday</th>
+                                        <th>Wednesday</th>
+                                        <th>Thursday</th>
+                                        <th>Friday</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <!-- 8 AM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">8:00 A.M.</th>
+
+                                        <td></td>
+                                        <td></td>
+
+                                        <!-- Wednesday -->
+                                        <td rowspan="2" class="table-info fw-bold">
+                                            LCC501
+                                        </td>
+
+                                        <td></td>
+
+                                        <!-- Friday -->
+                                        <td rowspan="4" class="table-success fw-bold">
+                                            IML512
+                                        </td>
+                                    </tr>
+
+                                    <!-- 9 AM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">9:00 A.M.</th>
+
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- 10 AM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">10:00 A.M.</th>
+
+                                        <td></td>
+                                        <td></td>
+
+                                        <!-- Wednesday -->
+                                        <td rowspan="3" class="table-primary fw-bold">
+                                            TFC451
+                                        </td>
+
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- 11 AM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">11:00 A.M.</th>
+
+                                        <td></td>
+
+                                        <!-- Tuesday -->
+                                        <td rowspan="3" class="table-warning fw-bold">
+                                            IMS565
+                                        </td>
+
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- 12 PM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">12:00 P.M.</th>
+
+                                        <!-- Monday -->
+                                        <td rowspan="5" class="table-info fw-bold">
+                                            IMS566
+                                        </td>
+
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- 1 PM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">1:00 P.M.</th>
+
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- 2 PM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">2:00 P.M.</th>
+
+                                        <!-- Tuesday -->
+                                        <td rowspan="4" class="table-primary fw-bold">
+                                            IMS560
+                                        </td>
+
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- 3 PM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">3:00 P.M.</th>
+
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- 4 PM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">4:00 P.M.</th>
+
+                                        <!-- Wednesday -->
+                                        <td rowspan="3" class="table-secondary fw-bold">
+                                            CTU554
+                                        </td>
+
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- 5 PM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">5:00 P.M.</th>
+
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- 6 PM -->
+                                    <tr style="height: 80px;">
+                                        <th scope="row">6:00 P.M.</th>
+
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE (4 columns) -->
+            <div class="col-12 col-lg-4">
+
+                <div class="row g-4">
+
+                    <div class="card shadow border-0">
+                        <div class="card-body">
+                            <!-- Header -->
+                            <div class="d-flex align-items-center pb-3 border-bottom">
+
+                                <!-- Title -->
+                                <div class="d-flex flex-column">
+                                    <h3 class="fw-bold mb-0">
+                                        Next Class
+                                    </h3>
+
+                                    <small class="text-muted">
+                                        Upcoming scheduled session
+                                    </small>
+                                </div>
+
+                                <!-- Status Badge -->
+                                <div class="ms-auto">
+                                    <span class="badge bg-light-blue text-blue">
+                                        Upcoming
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <!-- Class Details -->
+                            <div class="d-flex flex-column gap-3 mt-4">
+
+                                <!-- Date -->
+                                <div class="d-flex align-items-center">
+
+                                    <div class="class-detail-icon bg-light-blue text-blue me-3">
+                                        <i class="bi bi-calendar-event"></i>
+                                    </div>
+
+                                    <div>
+                                        <small class="text-muted d-block">
+                                            Date
+                                        </small>
+
+                                        <span class="fw-semibold">
+                                            18/5/2026
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <!-- Type -->
+                                <div class="d-flex align-items-center">
+
+                                    <div class="class-detail-icon bg-light-green text-green me-3">
+                                        <i class="bi bi-easel2"></i>
+                                    </div>
+
+                                    <div>
+                                        <small class="text-muted d-block">
+                                            Class Type
+                                        </small>
+
+                                        <span class="fw-semibold">
+                                            Physical Class
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <!-- Time -->
+                                <div class="d-flex align-items-center">
+
+                                    <div class="class-detail-icon bg-light-orange text-orange me-3">
+                                        <i class="bi bi-clock"></i>
+                                    </div>
+
+                                    <div>
+                                        <small class="text-muted d-block">
+                                            Time
+                                        </small>
+
+                                        <span class="fw-semibold">
+                                            12:00 PM - 4:00 PM
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <!-- Location -->
+                                <div class="d-flex align-items-center">
+
+                                    <div class="class-detail-icon bg-light-purple text-purple me-3">
+                                        <i class="bi bi-geo-alt"></i>
+                                    </div>
+
+                                    <div>
+                                        <small class="text-muted d-block">
+                                            Location
+                                        </small>
+
+                                        <span class="fw-semibold">
+                                            Computer Room 11
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <!-- Status -->
+                                <div class="d-flex align-items-center">
+
+                                    <div class="class-detail-icon bg-light-green text-green me-3">
+                                        <i class="bi bi-check-circle"></i>
+                                    </div>
+
+                                    <div>
+                                        <small class="text-muted d-block">
+                                            Status
+                                        </small>
+
+                                        <span class="fw-semibold text-green">
+                                            Active
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Bottom Full Width Button -->
+                        <div class="card-footer bg-transparent border-0 p-4 pt-0">
+                            <a href="ClassSchedule.html" class="btn btn-primary w-100 rounded-3">
+                                View Class Details
+                            <a>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="col-12">
+
+                        <div class="card border-0 shadow-lg rounded-4">
+
+                            <div class="card-body p-4">
+
+                                <h5 class="fw-bold mb-3">
+                                    Class Schedule Guidelines
+                                </h5>
+
+                                <ul class="mb-0">
+
+                                    <li class="mb-2">
+                                        Attend classes according to the scheduled time slots.
+                                    </li>
+
+                                    <li class="mb-2">
+                                        Ensure that you attend every class as absenteeism may result in penalties.
+                                    </li>
+
+
+                                    <li>
+                                        Check regularly for any timetable or classroom updates.
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+    <!-- Bootsrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- Dark Mode Switch --> 
+      <script>
+        //reference element
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeIcon = document.getElementById('darkModeIcon');
+        const htmlElement = document.documentElement;
+
+        //check theme
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-bs-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        //toggle dark mode
+        darkModeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            htmlElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        //update icon
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                darkModeIcon.className = 'bi bi-brightness-high-fill';
+                darkModeIcon.style.color = '#ffc107';
+            } else {
+                darkModeIcon.className = 'bi bi-moon-stars-fill';
+                darkModeIcon.style.color = '#0d6efd';
+            }
+        }
+      </script>
+      <!-- Chart JS -->
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script>
+      const gpactx = document.getElementById('gpa-chart');
+
+      new Chart(gpactx, {
+        type: 'line',
+        data: {
+          labels: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'],
+          datasets: [{
+            label: 'GPA',
+            data: [3.91, 3.91, 3.89, 3.82],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              reverse: false, // starts from bottom to top
+              min: 0,
+              max: 4,
+              ticks: {
+                stepSize: 1,
+                callback: function(value) {
+                  return value.toFixed(1);
+                }
+              }
+            }
+          }
+        }
+      });
+      const assignmentCtx = document.getElementById('assignment-chart');
+
+      const assignmentChart = new Chart(assignmentCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Completed', 'Pending', 'Late'],
+          datasets: [{
+            data: [70, 20, 10],
+            backgroundColor: [
+              '#28a745',  // green
+              '#ffc107',  // yellow
+              '#dc3545'   // red
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          radius: '60%',
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'right'
+            }
+          }
+        }
+      });
+    </script>
+    <script>
+    function changeChart(chartId, btn) {
+          // remove active state
+          document.querySelectorAll('.btn-chart').forEach(b => {
+              b.classList.remove('active');
+          });
+
+          btn.classList.add('active');
+
+          // hide all charts
+          document.querySelectorAll('canvas').forEach(canvas => {
+              canvas.classList.add('d-none');
+          });
+
+          // show selected chart
+          document.getElementById(chartId).classList.remove('d-none');
+    }
+    </script>
+    
+    
+<footer>
+    <p class="mb-0">&copy; 2026 EduTrack | Smart Student Management System</p>
+</footer>
+</body>
+</html>
